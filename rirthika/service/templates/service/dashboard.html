@@ -1,0 +1,19 @@
+{% extends "service/base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Today in the workshop</h1>
+<div class="row g-3 mb-4">
+<div class="col-6 col-lg-3"><div class="panel stat p-3"><b>{{ today_services }}</b><div>Services today</div></div></div>
+<div class="col-6 col-lg-3"><div class="panel stat p-3"><b>{{ open_services }}</b><div>Open jobs</div></div></div>
+<div class="col-6 col-lg-3"><div class="panel stat p-3"><b>{{ customers }}</b><div>Customers</div></div></div>
+<div class="col-6 col-lg-3"><div class="panel stat p-3"><b>{{ vehicles }}</b><div>Vehicles</div></div></div>
+</div>
+<div class="row g-3">
+<div class="col-lg-7"><div class="panel p-3"><div class="d-flex justify-content-between mb-2"><h2 class="h5">Recent services</h2><a class="btn btn-amber btn-sm" href="{% url 'services_add' %}">New service</a></div>
+<table class="table table-sm mb-0"><tbody>
+{% for s in recent %}<tr><td><a href="{% url 'service_detail' s.pk %}">{{ s.vehicle.reg_no }}</a></td><td>{{ s.service_date }}</td><td>{{ s.get_status_display }}</td></tr>
+{% empty %}<tr><td class="text-secondary">No services yet. Register a customer and vehicle first.</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="col-lg-5"><div class="panel p-3"><h2 class="h5">Parts to reorder</h2>
+{% for p in low_stock %}<div class="d-flex justify-content-between border-bottom py-1"><span>{{ p.name }}</span><b class="text-danger">{{ p.stock }} left</b></div>
+{% empty %}<p class="text-secondary mb-0">All parts are above reorder level.</p>{% endfor %}</div></div>
+</div>
+{% endblock %}

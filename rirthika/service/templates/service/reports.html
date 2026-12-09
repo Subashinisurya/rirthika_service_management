@@ -1,0 +1,16 @@
+{% extends "service/base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Reports</h1>
+<div class="row g-3">
+<div class="col-md-6"><div class="panel stat p-3"><b>Rs {{ revenue }}</b><div>Collected (paid invoices)</div></div></div>
+<div class="col-md-6"><div class="panel stat p-3"><b>Rs {{ unpaid }}</b><div>Pending payment</div></div></div>
+<div class="col-md-6"><div class="panel p-3"><h2 class="h6">Services by status</h2>
+{% for r in by_status %}<div class="d-flex justify-content-between border-bottom py-1"><span>{{ r.status }}</span><b>{{ r.n }}</b></div>{% empty %}<span class="text-secondary">No data yet.</span>{% endfor %}</div></div>
+<div class="col-md-6"><div class="panel p-3"><h2 class="h6">Services per month</h2>
+{% for r in monthly %}<div class="d-flex justify-content-between border-bottom py-1"><span>{{ r.m|date:"M Y" }}</span><b>{{ r.n }}</b></div>{% empty %}<span class="text-secondary">No data yet.</span>{% endfor %}</div></div>
+<div class="col-md-6"><div class="panel p-3"><h2 class="h6">Low stock parts</h2>
+{% for p in low_stock %}<div class="d-flex justify-content-between border-bottom py-1"><span>{{ p.name }}</span><b>{{ p.stock }}</b></div>{% empty %}<span class="text-secondary">Stock is healthy.</span>{% endfor %}</div></div>
+<div class="col-md-6"><div class="panel p-3"><h2 class="h6">Most frequent customers</h2>
+{% for c in top_customers %}<div class="d-flex justify-content-between border-bottom py-1"><span>{{ c.name }}</span><b>{{ c.n }}</b></div>{% empty %}<span class="text-secondary">No data yet.</span>{% endfor %}</div></div>
+</div>
+{% endblock %}

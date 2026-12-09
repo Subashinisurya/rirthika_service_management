@@ -1,0 +1,17 @@
+{% extends "service/base.html" %}
+{% block content %}
+<div class="panel p-4 mx-auto" style="max-width:760px;border-top:6px solid var(--amber)">
+<div class="d-flex justify-content-between"><div><h1 class="h4 mb-0">Rirthika Tyres &amp; Automobiles</h1><small class="text-secondary">Tax invoice</small></div>
+<div class="text-end"><b>{{ inv }}</b><br>{{ inv.created|date:"d M Y" }}</div></div><hr>
+<p class="mb-1"><b>{{ s.vehicle.customer.name }}</b> &middot; {{ s.vehicle.customer.phone }}</p>
+<p>{{ s.vehicle.reg_no }} &middot; {{ s.vehicle.make_model }}</p>
+<table class="table table-sm"><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th class="text-end">Amount</th></tr></thead><tbody>
+<tr><td>Labour: {{ s.description|truncatechars:60 }}</td><td>1</td><td>{{ s.labour_charge }}</td><td class="text-end">{{ s.labour_charge }}</td></tr>
+{% for u in s.parts_used.all %}<tr><td>{{ u.part.name }}</td><td>{{ u.quantity }}</td><td>{{ u.unit_price }}</td><td class="text-end">{{ u.line_total }}</td></tr>{% endfor %}
+</tbody></table>
+<div class="text-end"><div>Subtotal: Rs {{ inv.subtotal }}</div><div>GST ({{ inv.tax_percent }}%): Rs {{ inv.tax }}</div><div class="h5">Total: Rs {{ inv.total }}</div>
+<div class="{% if inv.paid %}text-success{% else %}text-danger{% endif %} fw-bold">{% if inv.paid %}PAID{% else %}UNPAID{% endif %}</div></div>
+<div class="noprint mt-3 d-flex gap-2"><button class="btn btn-amber" onclick="window.print()">Print invoice</button>
+<form method="post">{% csrf_token %}<button class="btn btn-outline-dark">{% if inv.paid %}Mark unpaid{% else %}Mark as paid{% endif %}</button></form>
+<a class="btn btn-outline-secondary" href="{% url 'service_detail' s.pk %}">Back</a></div></div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "service/base.html" %}
+{% block content %}
+<div class="panel p-4" style="max-width:640px"><h1 class="h4 mb-3">{{ title }}</h1>
+<form method="post">{% csrf_token %}
+{% for f in form %}<div class="mb-3"><label class="form-label">{{ f.label }}</label>{{ f }}{% for e in f.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>{% endfor %}
+<button class="btn btn-amber">Save</button> <a class="btn btn-outline-secondary" href="{% url key|add:'_list' %}">Cancel</a></form></div>
+{% endblock %}

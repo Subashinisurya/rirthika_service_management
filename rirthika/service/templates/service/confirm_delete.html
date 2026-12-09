@@ -1,0 +1,6 @@
+{% extends "service/base.html" %}
+{% block content %}
+<div class="panel p-4" style="max-width:520px"><h1 class="h5">Delete "{{ object }}"?</h1>
+<p class="text-secondary">This also removes records linked to it. This cannot be undone.</p>
+<form method="post">{% csrf_token %}<button class="btn btn-danger">Delete</button> <a class="btn btn-outline-secondary" href="{% url key|add:'_list' %}">Cancel</a></form></div>
+{% endblock %}

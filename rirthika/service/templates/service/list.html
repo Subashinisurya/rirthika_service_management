@@ -1,0 +1,17 @@
+{% extends "service/base.html" %}
+{% block content %}
+<div class="d-flex flex-wrap gap-2 justify-content-between mb-3">
+<h1 class="h3 m-0">{{ title }}</h1>
+<form class="d-flex gap-2" method="get"><input name="q" value="{{ request.GET.q }}" class="form-control" placeholder="Search"><button class="btn btn-outline-secondary">Search</button></form>
+<a class="btn btn-amber" href="{% url key|add:'_add' %}">Add new</a></div>
+<div class="panel table-responsive"><table class="table table-hover mb-0">
+<thead><tr>{% for c in cols %}<th>{{ c }}</th>{% endfor %}<th></th></tr></thead><tbody>
+{% for o in object_list %}<tr>
+{% for v in o.row %}<td>{% if forloop.first and key == 'services' %}<a href="{% url 'service_detail' o.pk %}">{{ v }}</a>{% else %}{{ v }}{% endif %}</td>{% endfor %}
+<td class="text-end text-nowrap">
+{% if key == 'services' %}<a class="btn btn-sm btn-outline-dark" href="{% url 'invoice' o.pk %}">Invoice</a>{% endif %}
+<a class="btn btn-sm btn-outline-secondary" href="{% url key|add:'_edit' o.pk %}">Edit</a>
+<a class="btn btn-sm btn-outline-danger" href="{% url key|add:'_delete' o.pk %}">Delete</a></td></tr>
+{% empty %}<tr><td colspan="9" class="text-secondary p-4">Nothing here yet. Use "Add new" to create the first record.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "service/base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap gap-2 mb-3"><h1 class="h3 m-0">Service #{{ s.pk }} &middot; {{ s.vehicle.reg_no }}</h1>
+<div><a class="btn btn-outline-secondary" href="{% url 'services_edit' s.pk %}">Edit / update status</a> <a class="btn btn-amber" href="{% url 'invoice' s.pk %}">Open invoice</a></div></div>
+<div class="row g-3">
+<div class="col-lg-5"><div class="panel p-3">
+<p class="mb-1"><b>Customer:</b> {{ s.vehicle.customer.name }} ({{ s.vehicle.customer.phone }})</p>
+<p class="mb-1"><b>Vehicle:</b> {{ s.vehicle.make_model }}</p>
+<p class="mb-1"><b>Date:</b> {{ s.service_date }}</p>
+<p class="mb-1"><b>Status:</b> {{ s.get_status_display }}</p>
+<p class="mb-0"><b>Work:</b> {{ s.description }}</p></div>
+<div class="panel p-3 mt-3"><h2 class="h6">Add a spare part</h2>
+<form method="post" class="row g-2">{% csrf_token %}<div class="col-8">{{ form.part }}</div><div class="col-4">{{ form.quantity }}</div>
+<div class="col-12"><button class="btn btn-amber btn-sm">Add part</button></div></form></div></div>
+<div class="col-lg-7"><div class="panel p-3"><h2 class="h6">Parts used</h2>
+<table class="table table-sm"><thead><tr><th>Part</th><th>Qty</th><th>Rate</th><th>Total</th><th></th></tr></thead><tbody>
+{% for u in s.parts_used.all %}<tr><td>{{ u.part.name }}</td><td>{{ u.quantity }}</td><td>{{ u.unit_price }}</td><td>{{ u.line_total }}</td>
+<td><form method="post" action="{% url 'remove_part' u.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Remove</button></form></td></tr>
+{% empty %}<tr><td colspan="5" class="text-secondary">No parts added yet.</td></tr>{% endfor %}</tbody></table>
+<div class="text-end">Parts: Rs {{ s.parts_total }} &middot; Labour: Rs {{ s.labour_charge }}</div></div></div></div>
+{% endblock %}
